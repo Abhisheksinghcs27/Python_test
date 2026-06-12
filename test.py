@@ -1,7 +1,4 @@
-"""
-Python Assignment: OOP, Exception Handling, File Handling, Collections
-Total: 30 Marks
-"""
+
 
 import os
 from abc import ABC, abstractmethod
@@ -39,7 +36,6 @@ class Employee:
         return self.__salary
 
 
-# Create 2 Employee objects and call all methods
 emp1 = Employee("John")
 emp2 = Employee("Sarah")
 
@@ -121,7 +117,6 @@ class Tesla(Vehicle):
         return "Electric"
 
 
-# Create objects and call all methods
 car = Car()
 print(f"Car: {car.start()}")
 print(f"Car Fuel Type: {car.fuel_type()}")
@@ -175,7 +170,6 @@ class GrandChild(Son, Daughter):
         return "GrandChild: Playing Video Games"
 
 
-# Create object of GrandChild and call ALL methods
 grandchild = GrandChild()
 print(f"{grandchild.property()}")
 print(f"{grandchild.business()}")
@@ -228,7 +222,6 @@ class AgeVerification:
             print(f"Age verification process completed.\n")
 
 
-# Test AgeVerification
 av = AgeVerification()
 print("Test 1: Negative age")
 av.set_age(-5)
@@ -271,9 +264,9 @@ class LoginSystem:
                 if self.__attempts == 0:
                     raise AccountLockedError("Account locked! Too many failed attempts.")
                 else:
-                    print(f"❌ Incorrect password. Remaining attempts: {self.__attempts}")
+                    print(f" Incorrect password. Remaining attempts: {self.__attempts}")
         except AccountLockedError as e:
-            print(f"❌ {e}")
+            print(f" {e}")
         finally:
             print(f"Login attempt completed.\n")
     
@@ -283,7 +276,6 @@ class LoginSystem:
         print("✓ Attempts reset to 3\n")
 
 
-# Test LoginSystem
 ls = LoginSystem()
 print("Test 1: Wrong password")
 ls.login("wrong123")
@@ -310,7 +302,6 @@ print("\n[Q6] Student Report System")
 print("-" * 70)
 
 try:
-    # Create report.txt with student data
     report_file = "report.txt"
     students_data = "Rahul-85\nPriya-90\nRohan-78\nSneha-92\nAmit-65\n"
     
@@ -318,7 +309,6 @@ try:
         f.write(students_data)
     print(f"✓ Created {report_file} with student data")
     
-    # Read file and print students with marks > 80
     print("\nStudents with marks > 80:")
     with open(report_file, 'r') as f:
         for line in f:
@@ -327,7 +317,7 @@ try:
             if marks > 80:
                 print(f"  {name}: {marks}")
 except FileNotFoundError:
-    print(f"❌ Error: {report_file} not found!")
+    print(f" Error: {report_file} not found!")
 finally:
     print("File reading process completed.\n")
 
@@ -340,32 +330,27 @@ print("-" * 70)
 
 emp_file = "employees.txt"
 
-# Create employees.txt with initial employees
 initial_employees = "John Smith - IT\nRachel Green - HR\nMichael Scott - Management\n"
 with open(emp_file, 'w') as f:
     f.write(initial_employees)
 print(f"✓ Created {emp_file} with 3 employees")
 
-# Read and print the file
 print("\nInitial Employees:")
 with open(emp_file, 'r') as f:
     print(f.read())
 
-# Append 2 more employees
 print("✓ Appending 2 more employees...")
 with open(emp_file, 'a') as f:
     f.write("Derek Zoolander - Executive\nHansel McDonald - Model\n")
 
-# Read and print updated file
 print("\nUpdated Employee List:")
 with open(emp_file, 'r') as f:
     print(f.read())
 
-# Delete the file and verify
 os.remove(emp_file)
 file_exists = os.path.exists(emp_file)
 if file_exists:
-    print(f"❌ File still exists!")
+    print(f" File still exists!")
 else:
     print(f"✓ {emp_file} deleted successfully")
     print(f"✓ File exists check result: {file_exists}\n")
@@ -381,31 +366,26 @@ print("=" * 70)
 print("\n[Q8] List Operations")
 print("-" * 70)
 
-# Create a list of 5 student names
 students = ["Alice", "Bob", "Charlie", "Diana", "Eve"]
 print(f"Original list: {students}")
 
-# Add 2 more names using append() and insert()
 students.append("Frank")
 print(f"After append('Frank'): {students}")
 
 students.insert(2, "Grace")
 print(f"After insert(2, 'Grace'): {students}")
 
-# Remove a name using remove() and pop()
 students.remove("Bob")
 print(f"After remove('Bob'): {students}")
 
-students.pop(3)  # Remove element at index 3
+students.pop(3)  
 print(f"After pop(3): {students}")
 
-# Sort alphabetically and print in reverse
 students.sort()
 print(f"Sorted alphabetically: {students}")
 students.reverse()
 print(f"Reversed order: {students}")
 
-# Slice to print first 3 elements
 print(f"First 3 elements (slice [0:3]): {students[0:3]}\n")
 
 
@@ -415,12 +395,10 @@ print(f"First 3 elements (slice [0:3]): {students[0:3]}\n")
 print("\n[Q9] Set and Tuple Operations")
 print("-" * 70)
 
-# Create a set of 5 programming languages with 2 duplicates
 languages = {"Python", "Java", "C++", "Python", "JavaScript", "C++"}
 print(f"Set of languages (duplicates removed): {languages}")
 print(f"Uniqueness verified: Only {len(languages)} unique languages from 6 entries")
 
-# Create another set and perform operations
 more_languages = {"Python", "Ruby", "Go"}
 print(f"\nSecond set: {more_languages}")
 
@@ -433,23 +411,18 @@ print(f"Intersection: {intersection}")
 difference = languages.difference(more_languages)
 print(f"Difference (languages - more_languages): {difference}")
 
-# Tuple operations
 cities = ("Mumbai", "Delhi", "Bangalore", "Pune", "Mumbai")
 print(f"\nTuple of cities: {cities}")
 
-# Count occurrences
 count = cities.count("Mumbai")
 print(f"Count of 'Mumbai': {count}")
 
-# Find index
 index = cities.index("Delhi")
 print(f"Index of 'Delhi': {index}")
 
-# Check if city exists
 exists = "Pune" in cities
 print(f"'Pune' exists in tuple: {exists}")
 
-# Try to modify tuple and handle error
 try:
     cities[0] = "Kolkata"
 except TypeError as e:
@@ -462,7 +435,6 @@ except TypeError as e:
 print("\n[Q10] Dictionary Operations")
 print("-" * 70)
 
-# Create a dictionary of 3 students
 students_dict = {
     'student1': {'name': 'Aditya', 'age': 20, 'marks': 85},
     'student2': {'name': 'Bhavna', 'age': 21, 'marks': 92},
@@ -472,23 +444,18 @@ print("Original Dictionary:")
 for key, value in students_dict.items():
     print(f"  {key}: {value}")
 
-# Add a new student
 students_dict['student4'] = {'name': 'Diana', 'age': 21, 'marks': 88}
 print("\n✓ Added new student (Diana)")
 
-# Update marks of existing student
 students_dict['student1']['marks'] = 95
 print("✓ Updated Aditya's marks to 95")
 
-# Delete a student using del
 del students_dict['student3']
 print("✓ Deleted student3 (Chetan)")
 
-# Check if key exists
 exists = 'student4' in students_dict
 print(f"✓ 'student4' exists: {exists}")
 
-# Loop through and print all keys, values, items
 print("\nUpdated Dictionary:")
 print("Keys:", list(students_dict.keys()))
 print("\nValues:")
@@ -499,7 +466,6 @@ print("\nAll Items:")
 for key, value in students_dict.items():
     print(f"  {key}: {value}")
 
-# Convert all student names to a list
 names_list = list(students_dict.keys())
 print(f"\nStudent Keys as list: {names_list}")
 
@@ -507,7 +473,3 @@ student_names = [v['name'] for v in students_dict.values()]
 print(f"Student Names as list: {student_names}")
 
 
-print("\n" + "=" * 70)
-print("ALL QUESTIONS COMPLETED SUCCESSFULLY!")
-print("Total Marks: 30")
-print("=" * 70 + "\n")
